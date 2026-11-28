@@ -5,12 +5,12 @@ using System.Windows.Forms;
 
 namespace MSFS_AP_Panel
 {
-    // Kompass-artiges Tape für die Anzeige der Geschwindigkeit (knots).
-    // Funktion wie HeadingTape, jedoch ohne rote Markierungen für kardinale Werte.
+    // Compass-like tape for displaying airspeed (knots).
+    // Works like HeadingTape, but without red markers for cardinal values.
     public class AirspeedTape : Control
     {
         private double valueKnots = 0.0;
-        private int visibleSpan = 60; // Gesamtspan in Knoten (z.B. 60 => +/-30) - auf HeadingTape abgestimmt
+        private int visibleSpan = 60; // Total span in knots (e.g. 60 => +/-30) - matched to HeadingTape
         private readonly int majorTick = 10;
         private readonly int minorTick = 1;
 
@@ -23,7 +23,7 @@ namespace MSFS_AP_Panel
         }
 
         [Category("Appearance")]
-        [Description("Aktueller Geschwindigkeit-Wert in Knoten")]
+        [Description("Current airspeed value in knots")]
         [DefaultValue(0.0)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public double Value
@@ -32,7 +32,7 @@ namespace MSFS_AP_Panel
             set
             {
                 double v = value;
-                if (Math.Abs(valueKnots - v) > 0.01) // trommle nicht zu oft neu
+                if (Math.Abs(valueKnots - v) > 0.01) // do not repaint too often
                 {
                     valueKnots = v;
                     Invalidate();
@@ -64,25 +64,25 @@ namespace MSFS_AP_Panel
             int w = Width;
             int h = Height;
 
-            // Mittlere X-Position
+            // Center X position
             int cx = w / 2;
 
-            // Hintergrund-Rahmen leicht abgerundet
+            // Background frame with slightly rounded corners
             using var penFrame = new Pen(Color.FromArgb(80, 80, 80), 1f);
             using var brushBg = new SolidBrush(Color.FromArgb(28, 28, 28));
             g.FillRectangle(brushBg, 0, 0, w, h);
             g.DrawRectangle(penFrame, 0, 0, w - 1, h - 1);
 
-            // Pixel pro Einheit
+            // Pixels per unit
             float pxPerUnit = (float)w / visibleSpan;
 
-            // Bereich: center - halfSpan .. center + halfSpan
+            // Range: center - halfSpan .. center + halfSpan
             int half = visibleSpan / 2;
             int roundedValue = (int)Math.Round(Value);
 
             for (int d = -half; d <= half; d += minorTick)
             {
-                // Exakt wie HeadingTape: Position nur von d abhängen, nicht vom Fractional-Teil von Value.
+                // Exactly like HeadingTape: position depends only on d, not on the fractional part of Value.
                 float x = cx + d * pxPerUnit;
                 if (x < -10 || x > w + 10) continue;
 
@@ -92,7 +92,7 @@ namespace MSFS_AP_Panel
                 int y1 = h - tickH - 6;
                 int y2 = h - 6;
 
-                Color tickColor = ForeColor; // keine roten Markierungen
+                Color tickColor = ForeColor; // no red markers
                 using var pen = new Pen(tickColor, isMajor ? 2f : 1f);
                 g.DrawLine(pen, x, y1, x, y2);
 
@@ -106,16 +106,16 @@ namespace MSFS_AP_Panel
                 }
             }
 
-            // center marker: kleines hellgrünes Dreieck am unteren Rand, Spitze nach oben
+            // center marker: small light green triangle at the bottom edge, tip pointing up
             using var brushTri = new SolidBrush(Color.LightGreen);
             using var penTri = new Pen(Color.FromArgb(0, 128, 0));
             int triWidth = Math.Max(6, h / 8);
             int triHeight = Math.Max(6, h / 8);
-            float baseY = h - 6f; // Basis direkt an der unteren Skalenkante
+            float baseY = h - 6f; // Base directly at the lower scale edge
             var triPoints = new[] {
                 new PointF(cx - triWidth, baseY),
                 new PointF(cx + triWidth, baseY),
-                new PointF(cx, baseY - triHeight) // Spitze zeigt nach oben
+                new PointF(cx, baseY - triHeight) // Tip points up
             };
             g.FillPolygon(brushTri, triPoints);
             g.DrawPolygon(penTri, triPoints);

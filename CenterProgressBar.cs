@@ -39,7 +39,7 @@ namespace MSFS_AP_Panel
         [DefaultValue(typeof(Color), "Black")]
         public Color ZeroMarkColor { get; set; } = Color.Black;
 
-        // Optionale Einheit, die neben dem Wert angezeigt wird (z. B. "ft/min")
+        // Optional unit displayed next to the value (e.g. "ft/min")
         [DefaultValue("")]
         public string Unit { get; set; } = string.Empty;
 
@@ -100,7 +100,7 @@ namespace MSFS_AP_Panel
             }
 
             // optional value text center
-            // Show the raw value (not clamped) as text, optional with Einheit
+            // Show the raw value (not clamped) as text, optionally with the unit
             string txt = _value.ToString();
             if (!string.IsNullOrEmpty(Unit)) txt = txt + " " + Unit;
             var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };

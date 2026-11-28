@@ -7,13 +7,15 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Platforms>AnyCPU;x64</Platforms>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="Tools\\**\\*.cs" />
   </ItemGroup>
 
-  <!-- Referenz für Microsoft.FlightSimulator.SimConnect -->
+  <!-- Reference for Microsoft.FlightSimulator.SimConnect -->
   <ItemGroup>
     <Reference Include="Microsoft.FlightSimulator.SimConnect">
       <HintPath>$(MSBuildThisFileDirectory)SimConnect SDK\lib\managed\Microsoft.FlightSimulator.SimConnect.dll</HintPath>
@@ -21,7 +23,7 @@
     </Reference>
   </ItemGroup>
 
-  <!-- Kopiere vorhandene SimConnect-DLLs in das Projektverzeichnis beim Build (falls vorhanden) -->
+  <!-- Copy existing SimConnect DLLs into the project directory during the build (if present) -->
   <ItemGroup>
     <SimConnectFiles Include="$(MSBuildThisFileDirectory)SimConnect SDK\lib\managed\Microsoft.FlightSimulator.SimConnect.dll" Condition="Exists('$(MSBuildThisFileDirectory)SimConnect SDK\lib\managed\Microsoft.FlightSimulator.SimConnect.dll')" />
     <SimConnectFiles Include="$(MSBuildThisFileDirectory)SimConnect SDK\lib\SimConnect.dll" Condition="Exists('$(MSBuildThisFileDirectory)SimConnect SDK\lib\SimConnect.dll')" />
@@ -31,10 +33,15 @@
     <Folder Include="Controls\" />
   </ItemGroup>
 
+  <!-- Ship the native SimConnect.dll with build output and publish output -->
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)SimConnect.dll')">
+    <None Update="SimConnect.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <Target Name="CopySimConnectToProject" BeforeTargets="BeforeBuild">
-    <!-- Kopiere in das Projektverzeichnis -->
+    <!-- Copy into the project directory -->
     <Copy SourceFiles="@(SimConnectFiles)" DestinationFolder="$(MSBuildThisFileDirectory)" SkipUnchangedFiles="true" />
-    <!-- Kopiere außerdem in das Ausgabe-Verzeichnis (bin), damit die DLL zur Laufzeit gefunden wird -->
+    <!-- Also copy into the output directory (bin) so the DLL is found at runtime -->
     <Copy SourceFiles="@(SimConnectFiles)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
   </Target>
 

@@ -16,6 +16,9 @@
 *.suo
 *.user
 
+# Staging folder for the installer payload (created by Install\build-installer.ps1)
+/Install/publish/
+
 # Optional local libs directory (ignored if used)
 /libs/
 

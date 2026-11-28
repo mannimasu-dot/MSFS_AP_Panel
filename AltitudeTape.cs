@@ -5,11 +5,11 @@ using System.Windows.Forms;
 
 namespace MSFS_AP_Panel
 {
-    // Horizontal tape-like control für Höhe: zeigt Tausender-Beschriftungen (2 => 2000 ft) und Skala
+    // Horizontal tape-like control for altitude: shows thousands labels (2 => 2000 ft) and a scale
     public class AltitudeTape : Control
     {
         private int valueFeet = 0;
-        private int visibleSpanFeet = 6000; // wie viele Fuß insgesamt sichtbar (z.B. 6000 => ähnlich visuelle Dichte wie HeadingTape)
+        private int visibleSpanFeet = 6000; // total feet visible (e.g. 6000 => similar visual density as HeadingTape)
         private readonly int majorTickFeet = 1000;
         private readonly int minorTickFeet = 100;
 
@@ -22,7 +22,7 @@ namespace MSFS_AP_Panel
         }
 
         [Category("Appearance")]
-        [Description("Aktuelle Höhe in Fuß")]
+        [Description("Current altitude in feet")]
         [DefaultValue(0)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int Value
@@ -40,7 +40,7 @@ namespace MSFS_AP_Panel
         }
 
         [Category("Appearance")]
-        [Description("Angezeigter Bereich in Fuß")]
+        [Description("Displayed range in feet")]
         [DefaultValue(10000)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int VisibleSpanFeet
@@ -64,7 +64,7 @@ namespace MSFS_AP_Panel
             int h = Height;
             int cx = w / 2;
 
-            // Hintergrund
+            // Background
             using var penFrame = new Pen(Color.FromArgb(80, 80, 80), 1f);
             using var brushBg = new SolidBrush(Color.FromArgb(28, 28, 28));
             g.FillRectangle(brushBg, 0, 0, w, h);
@@ -76,7 +76,7 @@ namespace MSFS_AP_Panel
             int scaleBottom = h; // scale runs to bottom
             int scaleHeight = scaleBottom - scaleTop; // should be h/2
 
-            // Pixel per foot across visible span
+            // Pixels per foot across the visible span
             float pxPerFoot = (float)w / visibleSpanFeet;
             int halfFeet = visibleSpanFeet / 2;
 

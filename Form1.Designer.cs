@@ -7,7 +7,7 @@
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        // Statusleiste und Label
+        // Status bar and label
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel lblStatus;
         private System.Windows.Forms.Button btnAutopilot;
@@ -135,6 +135,7 @@
             txtVS.Size = new Size(84, 23);
             txtVS.TabIndex = 2;
             txtVS.Enter += TxtAltSoll_Enter;
+            txtVS.Leave += TxtSoll_Leave;
             txtVS.KeyDown += TxtAltSoll_KeyDown;
             // 
             // txtAltSoll
@@ -144,6 +145,7 @@
             txtAltSoll.Size = new Size(84, 23);
             txtAltSoll.TabIndex = 3;
             txtAltSoll.Enter += TxtAltSoll_Enter;
+            txtAltSoll.Leave += TxtSoll_Leave;
             txtAltSoll.KeyDown += TxtAltSoll_KeyDown;
             // 
             // btnALT
@@ -196,6 +198,7 @@
             txtHDGSoll.Size = new Size(84, 23);
             txtHDGSoll.TabIndex = 1;
             txtHDGSoll.Enter += TxtHdgSoll_Enter;
+            txtHDGSoll.Leave += TxtSoll_Leave;
             txtHDGSoll.KeyDown += TxtHdgSoll_KeyDown;
             // 
             // headingTape
@@ -248,6 +251,7 @@
             txtNav1.Size = new Size(84, 23);
             txtNav1.TabIndex = 0;
             txtNav1.Enter += TxtNav1_Enter;
+            txtNav1.Leave += TxtSoll_Leave;
             txtNav1.KeyDown += TxtNav1_KeyDown;
             // 
             // grpAirSpeed
@@ -288,7 +292,7 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "Form1";
-            Text = "MSFS Autopilot";
+            Text = "MSFS Autopilot V1.0.0";
             statusStrip1.ResumeLayout(false);
             statusStrip1.PerformLayout();
             grpALT.ResumeLayout(false);

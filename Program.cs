@@ -12,13 +12,13 @@ namespace MSFS_AP_Panel
         [STAThread]
         static void Main()
         {
-            // Single-instance mittels benanntem Mutex: verhindert mehrfaches Starten
+            // Single instance using a named mutex: prevents the application from being started more than once
             bool createdNew = false;
             using (var mutex = new Mutex(true, "MSFS_AP_Panel_SingleInstance_Mutex", out createdNew))
             {
                 if (!createdNew)
                 {
-                    MessageBox.Show("Die Anwendung läuft bereits.", "MSFS_AP_Panel", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("The application is already running.", "MSFS_AP_Panel", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 

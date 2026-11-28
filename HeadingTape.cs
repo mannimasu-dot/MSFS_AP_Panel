@@ -5,12 +5,12 @@ using System.Windows.Forms;
 
 namespace MSFS_AP_Panel
 {
-    // Einfacher, schmaler "Kompass-Tape"-Control: zeigt einen Ausschnitt des Kompasses mit
-    // der aktuellen Heading-Zahl zentriert. Text-Eigenschaft akzeptiert Strings wie "123°".
+    // Simple, narrow "compass tape" control: shows a section of the compass with
+    // the current heading number centered. The Text property accepts strings such as "123°".
     public class HeadingTape : Control
     {
         private int valueDegrees = 0;
-        private int visibleSpan = 60; // Anzahl Grad, die insgesamt sichtbar sind (z.B. 60 => ±30)
+        private int visibleSpan = 60; // Total number of degrees visible (e.g. 60 => ±30)
         private readonly int majorTick = 10;
         private readonly int minorTick = 1;
 
@@ -23,7 +23,7 @@ namespace MSFS_AP_Panel
         }
 
         [Category("Appearance")]
-        [Description("Aktueller Heading-Wert in Grad (0..359)")]
+        [Description("Current heading value in degrees (0..359)")]
         [DefaultValue(0)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int Value
@@ -41,7 +41,7 @@ namespace MSFS_AP_Panel
             }
         }
 
-        // Hinweis: Text-Override entfernt, Value-Eigenschaft steuert das Control.
+        // Note: Text override removed, the Value property drives the control.
 
         [Category("Appearance")]
         [Description("Wie viele Grad insgesamt sichtbar sind (Breite des Tapes)")]
@@ -67,19 +67,19 @@ namespace MSFS_AP_Panel
             int w = Width;
             int h = Height;
 
-            // Mittlere X-Position
+            // Center X position
             int cx = w / 2;
 
-            // Hintergrund-Rahmen leicht abgerundet
+            // Background frame with slightly rounded corners
             using var penFrame = new Pen(Color.FromArgb(80, 80, 80), 1f);
             using var brushBg = new SolidBrush(Color.FromArgb(28, 28, 28));
             g.FillRectangle(brushBg, 0, 0, w, h);
             g.DrawRectangle(penFrame, 0, 0, w - 1, h - 1);
 
-            // Pixel pro Grad
+            // Pixels per degree
             float pxPerDeg = (float)w / visibleSpan;
 
-            // Bereich: center - halfSpan .. center + halfSpan
+            // Range: center - halfSpan .. center + halfSpan
             int half = visibleSpan / 2;
 
             // Draw ticks across visible range
@@ -110,16 +110,16 @@ namespace MSFS_AP_Panel
                 }
             }
 
-            // center marker: kleines hellgrünes Dreieck am unteren Rand, Spitze nach oben
+            // center marker: small light green triangle at the bottom edge, tip pointing up
             using var brushTri = new SolidBrush(Color.LightGreen);
             using var penTri = new Pen(Color.FromArgb(0, 128, 0));
             int triWidth = Math.Max(6, h / 8);
             int triHeight = Math.Max(6, h / 8);
-            float baseY = h - 6f; // Basis direkt an der unteren Skalenkante
+            float baseY = h - 6f; // Base directly at the lower scale edge
             var triPoints = new[] {
                 new PointF(cx - triWidth, baseY),
                 new PointF(cx + triWidth, baseY),
-                new PointF(cx, baseY - triHeight) // Spitze zeigt nach oben
+                new PointF(cx, baseY - triHeight) // Tip points up
             };
             g.FillPolygon(brushTri, triPoints);
             g.DrawPolygon(penTri, triPoints);
